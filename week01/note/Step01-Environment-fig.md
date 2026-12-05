@@ -188,7 +188,7 @@ No broken requirements found.
 ```
 后续在新运行环境中快速迁移可以执行:
 ```bash
-uv python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 4. 保存工作区配置
 >File -> Save WorkSpace As...
