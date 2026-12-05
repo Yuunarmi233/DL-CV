@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.pdf
+*.code-workspace
+subbmit/
+
+# 暂存旧目录，配合下面的仓库整理方案
+/Untitled/

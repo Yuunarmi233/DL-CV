@@ -26,4 +26,4 @@
 第一节课主要是Python以及Pytroch运行的环境配置
 以及数据的预处理
 
-`ignore this: this is a test modification added on the branch-test`
+

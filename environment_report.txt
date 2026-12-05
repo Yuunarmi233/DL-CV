@@ -1,0 +1,38 @@
+========== 环境验证 ==========
+Python 版本: 3.12.13 (main, Mar 10 2026, 18:18:07) [Clang 21.1.4 ]
+Python 路径: /Users/yuunarmi/Desktop/Project/C-Learning/000-DeepLearning-CV/.venv/bin/python
+CPU 架构: arm64
+
+========== 依赖版本 ==========
+PyTorch: 2.15.0
+OpenCV: 5.1.0
+NumPy: 2.5.5
+Matplotlib: 3.11.2
+
+========== 硬件加速 ==========
+CUDA 是否可用: False
+MPS 是否构建: True
+MPS 是否可用: True
+当前计算设备: mps
+张量计算测试:
+ tensor([[0.7245, 0.7232, 0.0270],
+        [0.5017, 0.8810, 0.9788],
+        [0.4878, 0.5145, 0.3975]], device='mps:0')
+
+========== 依赖包检查 ==========
+
+========== PyTorch测试 ==========
+输出形状: (8, 2)
+Loss: 0.361355
+模型参数设备: mps:0
+前向传播和反向传播成功！
+
+========== OpenCV 测试 ==========
+图像形状: (200, 200, 3)
+图像类型: uint8
+OpenCV 图像处理成功！
+
+========== Matplotlib 测试 ==========
+已保存 ./week01/verification.png
+
+========== 验证结束 ==========
