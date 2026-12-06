@@ -6,5 +6,8 @@ __pycache__/
 *.code-workspace
 subbmit/
 
+# 完整的原始数据和下载压缩包
+oxford-iiit-pet/ 
+
 # 暂存旧目录，配合下面的仓库整理方案
 /Untitled/

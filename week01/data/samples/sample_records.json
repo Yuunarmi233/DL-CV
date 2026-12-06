@@ -1,0 +1,98 @@
+[
+  {
+    "image_id": "Abyssinian_100",
+    "filename": "Abyssinian_100.jpg",
+    "breed": "Abyssinian",
+    "class_id": 1,
+    "species": 1,
+    "width": 394,
+    "height": 500,
+    "image": "images/Abyssinian_100.jpg",
+    "xml": "annotations/xmls/Abyssinian_100.xml",
+    "mask": "annotations/trimaps/Abyssinian_100.png"
+  },
+  {
+    "image_id": "Abyssinian_101",
+    "filename": "Abyssinian_101.jpg",
+    "breed": "Abyssinian",
+    "class_id": 1,
+    "species": 1,
+    "width": 450,
+    "height": 313,
+    "image": "images/Abyssinian_101.jpg",
+    "xml": "annotations/xmls/Abyssinian_101.xml",
+    "mask": "annotations/trimaps/Abyssinian_101.png"
+  },
+  {
+    "image_id": "Abyssinian_102",
+    "filename": "Abyssinian_102.jpg",
+    "breed": "Abyssinian",
+    "class_id": 1,
+    "species": 1,
+    "width": 500,
+    "height": 465,
+    "image": "images/Abyssinian_102.jpg",
+    "xml": "annotations/xmls/Abyssinian_102.xml",
+    "mask": "annotations/trimaps/Abyssinian_102.png"
+  },
+  {
+    "image_id": "beagle_100",
+    "filename": "beagle_100.jpg",
+    "breed": "beagle",
+    "class_id": 5,
+    "species": 2,
+    "width": 333,
+    "height": 500,
+    "image": "images/beagle_100.jpg",
+    "xml": "annotations/xmls/beagle_100.xml",
+    "mask": "annotations/trimaps/beagle_100.png"
+  },
+  {
+    "image_id": "beagle_101",
+    "filename": "beagle_101.jpg",
+    "breed": "beagle",
+    "class_id": 5,
+    "species": 2,
+    "width": 500,
+    "height": 334,
+    "image": "images/beagle_101.jpg",
+    "xml": "annotations/xmls/beagle_101.xml",
+    "mask": "annotations/trimaps/beagle_101.png"
+  },
+  {
+    "image_id": "beagle_102",
+    "filename": "beagle_102.jpg",
+    "breed": "beagle",
+    "class_id": 5,
+    "species": 2,
+    "width": 333,
+    "height": 500,
+    "image": "images/beagle_102.jpg",
+    "xml": "annotations/xmls/beagle_102.xml",
+    "mask": "annotations/trimaps/beagle_102.png"
+  },
+  {
+    "image_id": "pug_100",
+    "filename": "pug_100.jpg",
+    "breed": "pug",
+    "class_id": 26,
+    "species": 2,
+    "width": 333,
+    "height": 500,
+    "image": "images/pug_100.jpg",
+    "xml": "annotations/xmls/pug_100.xml",
+    "mask": "annotations/trimaps/pug_100.png"
+  },
+  {
+    "image_id": "pug_101",
+    "filename": "pug_101.jpg",
+    "breed": "pug",
+    "class_id": 26,
+    "species": 2,
+    "width": 500,
+    "height": 333,
+    "image": "images/pug_101.jpg",
+    "xml": "annotations/xmls/pug_101.xml",
+    "mask": "annotations/trimaps/pug_101.png"
+  }
+]

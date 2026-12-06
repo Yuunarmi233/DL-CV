@@ -339,7 +339,7 @@ git stash pop
 - ./week01/check_env.py 检查环境所执行的python文件
 - ./requirements.txt 依赖项的保存
 - ./environment_report.txt 执行检查环境的记录
-- ./verfication.png 验证matplotlib的生图结果
+- ./week01/verfication.png 验证matplotlib的生图结果
 
 ## 提交版本
 - 深度学习环境配置
