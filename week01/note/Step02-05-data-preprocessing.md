@@ -122,6 +122,21 @@ image.show()
 | pug_100.jpg | pug | 333×500 |
 | pug_101.jpg | pug | 500×333 |
 
+| 步骤 | 关键操作 | 为什么这样做 |
+|---|---|---|
+| 建立索引 | 读取 `list.txt`，以图像 ID 为字典键 | 用 ID 查找品种、类别及三个文件路径 |
+| 筛选候选 | `os.path.isfile()` | 仅保留 JPG、XML、trimap 都存在的记录 |
+| 选择样本 | 固定 8 个 ID，覆盖 3 个品种 | 确保实验可重复 |
+| 记录信息 | `Image.open()`、`image.size` | 获取实际原始宽高 |
+| 导出样例 | `shutil.copy2()`、`json.dumps()` | 保存小数据集及其信息清单 |
+| 核对标注 | 解析 XML，检查文件名、尺寸和坐标 | 确认标注与图片对应 |
+| 保存叠图 | `Rectangle()`、RGBA 颜色层、`fig.savefig()` | 分别展示头部框和分割标签 |
+
+| 函数 | 输入 | 返回值 | 核心职责 |
+|---|---|---|---|
+| [`load_annotations()`](/Users/yuunarmi/Desktop/Project/C-Learning/000-DeepLearning-CV/week01/src/prepare_data.py:17) | 清单路径、图片目录、XML 目录、掩码目录 | `records` | 建立样本索引，不读取图片像素 |
+| [`find_valid_records()`](/Users/yuunarmi/Desktop/Project/C-Learning/000-DeepLearning-CV/week01/src/prepare_data.py:50) | `records` | `valid_records` | 按文件是否存在筛选 |
+
 结果验收：
 头部框叠图
 ![头部框叠图](../outputs/Abyssinian_100_head_box.png)
@@ -134,6 +149,39 @@ Trimap叠图
 打印批次的shape、dtype、最小值和最大值。8张有效图片组成的批次形状应为（8，3，224，224），像素值应在0到1之间。
 
 程序遇到无法读取的图片时，应记录文件名并继续处理其他图片；没有有效图片时，应给出明确报错提示。
+
+| [`load_batch()`](/Users/yuunarmi/Desktop/Project/C-Learning/000-DeepLearning-CV/week01/src/prepare_data.py:294) | 图片目录 | `batch, valid_paths, skipped_paths` | 读取、预处理、组成批次并记录失败项 |
+
+| 阶段 | 操作 | 形状／类型 |
+|---|---|---|
+| 读取图片 | `cv2.imread()` | `(H, W, 3)`，BGR，`uint8` |
+| 转换颜色顺序 | `cv2.cvtColor()` | `(H, W, 3)`，RGB |
+| 统一尺寸 | `cv2.resize()` | `(224, 224, 3)` |
+| 调整轴顺序 | `transpose(2, 0, 1)` | `(3, 224, 224)` |
+| 组成批次 | `np.stack(..., axis=0)` | `(N, 3, 224, 224)` |
+| 转换类型、归一化 | `astype(np.float32)`、除以 255 | `float32`，数值位于 `[0, 1]` |
+
+## 维度转化过程
+
+$$
+\underbrace{(H,W,3)}_{\text{原始图像}}
+\xrightarrow{\text{Resize}}
+\underbrace{(224,224,3)}_{\text{HWC}}
+\xrightarrow{\text{Transpose}}
+\underbrace{(3,224,224)}_{\text{CHW}}
+\xrightarrow{\text{Stack}}
+\underbrace{(N,3,224,224)}_{\text{NCHW}}
+$$
+
+
+## 4.检查缩放效果
+
+## 5. 数据统计和可视化
+| 统计项目 | 数据来源 |
+|---|---|
+| 品种及各品种图片数量 | `sample_records` 中的 `breed` |
+| 原始宽高 | `sample_records` 中的 `width`、`height` |
+| RGB 均值、标准差、直方图 | 第三题的 `batch`：已缩放至 224×224、RGB、已除以 255 |
 
 
 
@@ -159,3 +207,10 @@ Trimap叠图
 | 创建目录（含父目录） | `Path(p).mkdir(parents=True, exist_ok=True)` | `os.makedirs(p, exist_ok=True)` |
 | 获取当前工作目录 | `Path.cwd()` | `os.getcwd()` |
 
+### 报错整理
+| 现象 | 原因 | 修改方法 |
+|---|---|---|
+| 出现 `图片.jpg/图片.jpg` 双层路径 | 把完整文件路径传给了 `makedirs()` | 创建 `os.path.dirname(destination)` |
+| `cvtColor()` 报通道断言错误 | 误用了 Bayer 转换类型 | 使用 `cv2.COLOR_BGR2RGB` |
+| 列表没有 `appen` 属性 | 方法名拼写错误 | 改成 `append()` |
+| 字符串没有 `.name` 属性 | 混用了字符串路径和 `Path` 的写法 | 使用 `os.path.basename(path)` |

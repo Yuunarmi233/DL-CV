@@ -357,3 +357,199 @@ print("shape：", batch.shape)
 print("dtype：", batch.dtype)
 print("min：", float(batch.min()))
 print("max：", float(batch.max()))
+# ===================================================
+# 4.检查缩放效果
+# ===================================================
+import os
+import cv2
+import matplotlib.pyplot as plt
+
+def save_resize_comparison(
+        image_path, # 原始图像文件路径
+        processed_chw, # 预处理完成后的图像,ndarray
+        output_dir # 输出目录
+):
+    # 读取原图
+    bgr = cv2.imread(image_path,cv2.IMREAD_COLOR)
+    # cv2.imshow('IMREAD_UNCHANGED+Color',bgr)
+    if bgr is None:
+        raise ValueError(f"无法读取图片:{image_path}")
+    # 
+    orginal_rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB) # shape为hwc
+    original_height,original_width = orginal_rgb.shape[:2]  # 记录原始尺寸
+    # 处理后的图像形状为chw, 恢复成原始的形状hwc方便对比
+    resized_rgb = processed_chw.transpose(1,2,0) 
+    new_height, new_width = resized_rgb.shape[:2]
+
+    image_id = os.path.splitext(os.path.basename(image_path))[0]# 提取文件名
+    # 一行两列排图
+    fig,axes = plt.subplots(1,2,
+                            figsize = (8,4.8))
+    axes[0].imshow(orginal_rgb, aspect = "equal")
+    axes[0].set_title(
+        f"Original\n{original_width}x{original_height}(W x H)"
+    )
+    
+    axes[1].imshow(resized_rgb, aspect = "equal")
+    axes[1].set_title(
+        f"Resized\n{new_width}x{new_height}(W x H)"
+    )
+    for ax in axes:
+        ax.axis("off")
+    fig.suptitle(f"{image_id} Resize comparison")
+    fig.tight_layout(rect=(0,0,1,0.94)) # left, bottom, right, top 调整子图布局
+
+
+    os.makedirs(output_dir,exist_ok = True)
+    save_path = os.path.join(output_dir,f"{image_id}_resize_comparison.png")
+    fig.savefig(save_path, dpi=200, bbox_inches="tight") # 保存图片
+    plt.close(fig) # 关闭视图
+    print(f"已保存{os.path.basename(image_path)}的resize前后对比图于{save_path}")
+
+
+save_resize_comparison(
+    image_path=str(valid_paths[0]), # 第一张图的路径
+    processed_chw=batch[0], # 第一张图的数组
+    output_dir = output_dir # 输出目录
+)
+
+
+# ===================================================
+# 5. 数据统计和可视化
+# ===================================================
+from collections import Counter # 导入计数函数
+
+# 按照ID 对其元素和batch
+record_by_id  = {
+    record["image_id"]:record
+    for record in sample_records
+}
+used_records = [
+    record_by_id[os.path.splitext(os.path.basename(path))[0]]
+    for path in valid_paths
+]
+batch.shape # 应该为(8,3,224,224)
+len(used_records) # 8
+
+breed_counts = Counter( # 统计品种数量
+    record["breed"] for record in used_records
+)
+print("品种数量：", len(breed_counts))
+print("各品种图片数量：", dict(breed_counts))
+# 打印文件名、品种和尺寸信息
+for record in used_records:
+    print(
+        f"{record['filename']} | {record['breed']} | "
+        f"{record['width']}×{record['height']}"
+    )
+# 跨图片、高度、宽度统计，保留 RGB 通道维度
+channel_mean = batch.mean(
+    # batch.shape = (N,3,224,224) axis对应数量,高H和宽W 纳入统计
+    axis=(0, 2, 3), dtype=np.float64
+) 
+# 求标准差
+channel_std = batch.std(
+    axis=(0, 2, 3), dtype=np.float64, ddof=0 # ddof是自由度
+)
+# zip组合 ["R",R_mean,R_std], ["G",G_mean,G_std]
+for name, mean, std in zip("RGB", channel_mean, channel_std):
+    print(f"{name}: mean={mean:.6f}, std={std:.6f}")
+
+# 绘图前定义统一保存函数
+stat_output_dir = os.path.join(output_dir,"task05")
+os.makedirs(stat_output_dir,exist_ok= True)
+
+def save_stat_figure(fig, filename):
+    save_path = os.path.join(stat_output_dir,filename)
+    fig.tight_layout()
+    fig.savefig(save_path,dpi =200,bbox_inches = "tight")
+    plt.close(fig)
+    print(f"已保存{save_path}")
+# ===================================================
+# 5.1 品种数量柱状图
+# ===================================================
+breeds = sorted(breed_counts)
+counts = [breed_counts[breed] for breed in breeds]
+
+fig, ax = plt.subplots(figsize = (6,4))
+bars = ax.bar(breeds, counts, color = "steelblue") # 柱状图
+ax.bar_label(bars, padding= 3)# 添加标签
+ax.set(
+    title = "Breed counts distribution in selected samples",
+    xlabel = "Breed",
+    ylabel = "Counts",
+)
+ax.set_yticks(range(max(counts)+1))
+ax.set_ylim(0,max(counts)+1)
+save_stat_figure(fig, "breed_counts.png")
+# ===================================================
+# 5.2 RGB像素值直方图
+# ===================================================
+fig, ax = plt.subplots(figsize = (6,4))
+bins = np.linspace(0.0, 1.0, 51) # 设定0到1的50个区间
+
+for index, (name, color) in enumerate( # enumerate为zip组合设置索引列
+    zip(("R", "G", "B"), ("red", "green", "blue"))
+):  # NCHW index指定颜色通道,分别提取所有图像的红绿蓝
+    values = batch[:, index, :, :].ravel()# ravel展平为一维数组(向量)
+
+    ax.hist( # 绘制直方图
+        values, # 数据
+        bins=bins, # 区间
+        histtype="step",# 绘制类型还可以指定"bar","stepfilled"
+        color=color, # 采用和通道相同的颜色
+        linewidth=1.5,
+        label=name,
+    )
+ax.set(
+    title="RGB distribution (224 x 224, divided by 255)",
+    xlabel="Pixel value",
+    ylabel="Pixel count",
+    xlim=(0, 1),
+)
+ax.legend(title="Channel")
+
+save_stat_figure(fig, "rgb_histogram.png")
+# ===================================================
+# 5.3 原始尺寸分布图
+# ===================================================
+# 横轴Width,纵轴为Height
+fig, ax = plt.subplots(figsize=(6, 5))
+
+for breed in breeds:
+    group = [
+        record for record in used_records
+        if record["breed"] == breed
+    ]
+
+    ax.scatter( # 散点图
+        [record["width"] for record in group],# x轴
+        [record["height"] for record in group], # y轴
+        label=breed, # 记录标签(自动分配颜色)
+        s=65,  #size 指定散点大小
+        alpha=0.75, # 散点透明度
+    )
+
+limit = max(
+    max(record["width"], record["height"])
+    for record in used_records
+) * 1.1 # 设置边界范围,比最大或最小边界稍宽
+
+ax.plot(
+    [0, limit], [0, limit],
+    linestyle="--",
+    color="gray",
+    label="Width = height",
+)
+
+ax.set(
+    title="Original image sizes",
+    xlabel="Width (pixels)",
+    ylabel="Height (pixels)",
+    xlim=(0, limit),
+    ylim=(0, limit),
+)
+ax.set_aspect("equal", adjustable="box")
+ax.legend()
+
+save_stat_figure(fig, "original_sizes.png")
