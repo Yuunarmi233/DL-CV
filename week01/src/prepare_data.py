@@ -515,7 +515,27 @@ save_stat_figure(fig, "rgb_histogram.png")
 # ===================================================
 # 横轴Width,纵轴为Height
 fig, ax = plt.subplots(figsize=(6, 5))
-
+# 后续绘图发现散点之间有重合,指定不同的形状（marker）
+styles = {
+    "Abyssinian": {
+        "marker": "^",
+        "s": 80,
+        "color": "tab:blue",
+    },
+    "beagle": {
+        "marker": "o",
+        "s": 180,
+        "facecolors": "none",
+        "edgecolors": "tab:orange",
+        "linewidths": 1.8,
+    },
+    "pug": {
+        "marker": "x",
+        "s": 65,
+        "color": "tab:green",
+        "linewidths": 1.8,
+    },
+}
 for breed in breeds:
     group = [
         record for record in used_records
@@ -526,8 +546,9 @@ for breed in breeds:
         [record["width"] for record in group],# x轴
         [record["height"] for record in group], # y轴
         label=breed, # 记录标签(自动分配颜色)
-        s=65,  #size 指定散点大小
-        alpha=0.75, # 散点透明度
+        # s=65,  #size 指定散点大小
+        # alpha=0.75, # 散点透明度
+        **styles[breed], #指定了预先定义的形状
     )
 
 limit = max(
