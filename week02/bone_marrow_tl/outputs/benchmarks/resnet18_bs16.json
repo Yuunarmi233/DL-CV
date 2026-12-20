@@ -1,0 +1,21 @@
+{
+  "torch": "2.15.0",
+  "device": "mps",
+  "model": "resnet18_random_init",
+  "image_size": 224,
+  "batch_size": 16,
+  "warmup_steps": 2,
+  "measured_steps": 5,
+  "step_times_s": [
+    0.3651,
+    0.4269,
+    0.4887,
+    0.4657,
+    0.8226
+  ],
+  "mean_step_s": 0.5138,
+  "median_step_s": 0.4657,
+  "images_per_second_mean": 31.14,
+  "mps_current_allocated_MiB": 142.1,
+  "mps_driver_allocated_MiB": 1158.19
+}
