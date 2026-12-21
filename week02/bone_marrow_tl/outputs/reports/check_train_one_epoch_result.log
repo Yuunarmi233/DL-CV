@@ -1,0 +1,26 @@
+Device: mps
+Train samples: 21489
+Train batches: 1344
+Epochs: 1
+Model initialization: random (no pretrained weights)
+Batch    1/1344 | batch_loss=1.418370 | running_mean_loss=1.418370
+Batch  100/1344 | batch_loss=1.139224 | running_mean_loss=1.165951
+Batch  200/1344 | batch_loss=0.899768 | running_mean_loss=1.059013
+Batch  300/1344 | batch_loss=0.653197 | running_mean_loss=1.004749
+Batch  400/1344 | batch_loss=0.753432 | running_mean_loss=0.972011
+Batch  500/1344 | batch_loss=0.492476 | running_mean_loss=0.941022
+Batch  600/1344 | batch_loss=0.705722 | running_mean_loss=0.914972
+Batch  700/1344 | batch_loss=0.860235 | running_mean_loss=0.892916
+Batch  800/1344 | batch_loss=0.606553 | running_mean_loss=0.874550
+Batch  900/1344 | batch_loss=1.003098 | running_mean_loss=0.859959
+Batch 1000/1344 | batch_loss=0.758607 | running_mean_loss=0.848275
+Batch 1100/1344 | batch_loss=0.561570 | running_mean_loss=0.834296
+Batch 1200/1344 | batch_loss=0.456474 | running_mean_loss=0.824305
+Batch 1300/1344 | batch_loss=0.583173 | running_mean_loss=0.817031
+Batch 1344/1344 | batch_loss=1.587804 | running_mean_loss=0.811995
+
+========== ONE-EPOCH TRAINING RESULT ==========
+Samples processed: 21489
+Batches processed: 1344
+Mean training loss: 0.811995
+One-epoch training check: PASS
