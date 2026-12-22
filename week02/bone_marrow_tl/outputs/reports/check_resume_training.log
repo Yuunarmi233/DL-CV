@@ -1,0 +1,42 @@
+Device: mps
+Source: outputs/checkpoints/stage03_loop_last.pt
+Recovered epoch_completed: 3
+Recovered global_step: 4032
+Recovered AdamW FC step: 4032
+Previous best: epoch 3, Macro F1=0.717559
+Model + optimizer recovery: PASS
+Test set: NOT USED | Run type: engineering smoke test
+
+========== RESUME EPOCH 4: TRAIN ==========
+Batch    1/1344 | batch_loss=0.994213 | running_mean_loss=0.994213
+Batch  200/1344 | batch_loss=0.547783 | running_mean_loss=0.556510
+Batch  400/1344 | batch_loss=0.281737 | running_mean_loss=0.553043
+Batch  600/1344 | batch_loss=0.316941 | running_mean_loss=0.553497
+Batch  800/1344 | batch_loss=0.339227 | running_mean_loss=0.547585
+Batch 1000/1344 | batch_loss=0.466283 | running_mean_loss=0.547907
+Batch 1200/1344 | batch_loss=0.317050 | running_mean_loss=0.544826
+Batch 1344/1344 | batch_loss=1.402362 | running_mean_loss=0.543536
+
+========== RESUME EPOCH 4: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.368764
+Val batch 200/336 | running_mean_loss=0.467668
+Val batch 336/336 | running_mean_loss=0.508925
+
+========== RESUME TRAINING SUMMARY ==========
+Resumed from epoch: 3
+Completed epoch: 4
+Global step: 4032 -> 5376
+AdamW FC step: 4032 -> 5376
+Train loss: 0.543536
+Validation loss: 0.508925
+Validation accuracy: 0.799553
+Validation Macro F1: 0.756586
+PMO: Precision=0.827796 | Recall=0.779052 | F1=0.802685
+Best epoch so far: 4 (Macro F1=0.756586)
+Epoch 4 improved best: True
+New last: outputs/checkpoints/stage03_resume_last.pt
+New best: outputs/checkpoints/stage03_resume_best.pt
+New JSONL: outputs/metrics/stage03_resume_history.jsonl (4 rows)
+Original stage03_loop_* files: UNCHANGED
+Resume training, checkpoints, and JSONL: PASS
+Reminder: exact uninterrupted-run equivalence is not claimed (RNG not saved).
