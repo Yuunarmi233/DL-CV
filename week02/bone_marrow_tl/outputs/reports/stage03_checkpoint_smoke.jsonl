@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-22T08:40:06+00:00", "event": "checkpoint_smoke_test", "epoch_completed": 0, "global_step": 1, "batch_loss": 1.4183704853057861, "learning_rate": 0.0001, "checkpoint": "outputs/checkpoints/stage03_smoke_last.pt", "model_restored_equal": true, "optimizer_restored_equal": true}

@@ -7,7 +7,12 @@ __pycache__/
 subbmit/
 
 # 完整的原始数据和下载压缩包
-oxford-iiit-pet/ 
+oxford-iiit-pet/
+bone_marrow_cell_dataset/
+
 
 # 暂存旧目录，配合下面的仓库整理方案
 /Untitled/
+
+# 模型参数文件
+*.pt
