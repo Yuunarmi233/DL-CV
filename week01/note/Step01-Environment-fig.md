@@ -334,6 +334,22 @@ git stash pop
 | 查看某个文件的历史 | `git log --oneline -- 文件路径` |
 | 检查某文件为什么被忽略 | `git check-ignore -v 文件路径` |
 
+### git 分支管理
+#### 查看分支 
+- git branch  列出本地已经存在的分支
+    - `-r` 查看远程版本库的分支列表
+    - `-a` 查看所有分支列表
+    - `-v` 最后一个分支的最后一次提交
+    - `--merged` 查看已经合并到当前分支的分支
+    - `--no-merged` 查看未合并到当前分支的分支
+#### 分支操作
+- 新建分支:`git branch <branch_name>`
+- 切换分支:`git checkout <branch_name>`
+- 创建+切换分支:`git checkout -b <branch_name>`
+- 拉取远程分支: `git pull origin <remote_branch_name>:<local_branch_name>`
+- 推送本地分支到远程: `git push origin <local_branch_names>`
+- 删除本地分支 `git branch -d <branch_name>`
+
 # 本轮执行结束新增的文件
 - ./vnev 目录下的环境配置
 - ./week01/check_env.py 检查环境所执行的python文件
