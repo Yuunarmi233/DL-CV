@@ -1,0 +1,308 @@
+Device: mps
+Run: outputs/runs/stage03_full_scratch_seed42
+Initialization: scratch
+Train: 21489 samples / 1344 batches
+Val: 5373 samples / 336 batches
+Max epochs: 30 | Early stopping patience: 5
+Best checkpoint criterion: validation Macro F1 | Test: NOT USED
+
+========== EPOCH 1/30: TRAIN ==========
+Batch    1/1344 | batch_loss=1.533928 | running_mean_loss=1.533928
+Batch  200/1344 | batch_loss=1.201784 | running_mean_loss=1.047794
+Batch  400/1344 | batch_loss=0.917168 | running_mean_loss=0.972489
+Batch  600/1344 | batch_loss=1.029163 | running_mean_loss=0.913370
+Batch  800/1344 | batch_loss=1.333007 | running_mean_loss=0.877746
+Batch 1000/1344 | batch_loss=0.720144 | running_mean_loss=0.852886
+Batch 1200/1344 | batch_loss=0.584576 | running_mean_loss=0.829224
+Batch 1344/1344 | batch_loss=0.445630 | running_mean_loss=0.811258
+
+========== EPOCH 1/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.691324
+Val batch 200/336 | running_mean_loss=0.696838
+Val batch 336/336 | running_mean_loss=0.626007
+Epoch 1 complete | train_loss=0.811258 val_loss=0.626007 val_acc=0.748185 val_macro_f1=0.689291 pmo_f1=0.765717 new_best=True best_epoch=1 no_improve=0/5
+
+========== EPOCH 2/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.459634 | running_mean_loss=0.459634
+Batch  200/1344 | batch_loss=0.360709 | running_mean_loss=0.661891
+Batch  400/1344 | batch_loss=0.335200 | running_mean_loss=0.650692
+Batch  600/1344 | batch_loss=0.692538 | running_mean_loss=0.650003
+Batch  800/1344 | batch_loss=0.519797 | running_mean_loss=0.642254
+Batch 1000/1344 | batch_loss=0.328662 | running_mean_loss=0.637898
+Batch 1200/1344 | batch_loss=0.571084 | running_mean_loss=0.634672
+Batch 1344/1344 | batch_loss=4.189476 | running_mean_loss=0.636445
+
+========== EPOCH 2/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.369187
+Val batch 200/336 | running_mean_loss=0.588464
+Val batch 336/336 | running_mean_loss=0.612873
+Epoch 2 complete | train_loss=0.636445 val_loss=0.612873 val_acc=0.750605 val_macro_f1=0.678690 pmo_f1=0.766622 new_best=False best_epoch=1 no_improve=1/5
+
+========== EPOCH 3/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.445623 | running_mean_loss=0.445623
+Batch  200/1344 | batch_loss=0.759344 | running_mean_loss=0.610093
+Batch  400/1344 | batch_loss=0.834468 | running_mean_loss=0.598911
+Batch  600/1344 | batch_loss=0.582467 | running_mean_loss=0.586144
+Batch  800/1344 | batch_loss=0.379303 | running_mean_loss=0.585701
+Batch 1000/1344 | batch_loss=0.444425 | running_mean_loss=0.587652
+Batch 1200/1344 | batch_loss=0.612478 | running_mean_loss=0.585259
+Batch 1344/1344 | batch_loss=1.158144 | running_mean_loss=0.586385
+
+========== EPOCH 3/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.341721
+Val batch 200/336 | running_mean_loss=0.505522
+Val batch 336/336 | running_mean_loss=0.522349
+Epoch 3 complete | train_loss=0.586385 val_loss=0.522349 val_acc=0.786711 val_macro_f1=0.737109 pmo_f1=0.798633 new_best=True best_epoch=3 no_improve=0/5
+
+========== EPOCH 4/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.450688 | running_mean_loss=0.450688
+Batch  200/1344 | batch_loss=0.607370 | running_mean_loss=0.550698
+Batch  400/1344 | batch_loss=0.571531 | running_mean_loss=0.552073
+Batch  600/1344 | batch_loss=0.438832 | running_mean_loss=0.553969
+Batch  800/1344 | batch_loss=0.566855 | running_mean_loss=0.555087
+Batch 1000/1344 | batch_loss=0.457223 | running_mean_loss=0.551187
+Batch 1200/1344 | batch_loss=0.268369 | running_mean_loss=0.548684
+Batch 1344/1344 | batch_loss=0.437118 | running_mean_loss=0.546748
+
+========== EPOCH 4/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.196029
+Val batch 200/336 | running_mean_loss=0.630634
+Val batch 336/336 | running_mean_loss=0.575142
+Epoch 4 complete | train_loss=0.546748 val_loss=0.575142 val_acc=0.772753 val_macro_f1=0.685262 pmo_f1=0.793683 new_best=False best_epoch=3 no_improve=1/5
+
+========== EPOCH 5/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.579968 | running_mean_loss=0.579968
+Batch  200/1344 | batch_loss=0.319791 | running_mean_loss=0.507147
+Batch  400/1344 | batch_loss=0.993253 | running_mean_loss=0.502272
+Batch  600/1344 | batch_loss=0.280129 | running_mean_loss=0.510777
+Batch  800/1344 | batch_loss=0.550694 | running_mean_loss=0.518001
+Batch 1000/1344 | batch_loss=0.223958 | running_mean_loss=0.520188
+Batch 1200/1344 | batch_loss=0.632047 | running_mean_loss=0.518956
+Batch 1344/1344 | batch_loss=1.808462 | running_mean_loss=0.518065
+
+========== EPOCH 5/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.152499
+Val batch 200/336 | running_mean_loss=0.556325
+Val batch 336/336 | running_mean_loss=0.580615
+Epoch 5 complete | train_loss=0.518065 val_loss=0.580615 val_acc=0.768286 val_macro_f1=0.718421 pmo_f1=0.768956 new_best=False best_epoch=3 no_improve=2/5
+
+========== EPOCH 6/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.280333 | running_mean_loss=0.280333
+Batch  200/1344 | batch_loss=0.134801 | running_mean_loss=0.478343
+Batch  400/1344 | batch_loss=0.520440 | running_mean_loss=0.489860
+Batch  600/1344 | batch_loss=0.510351 | running_mean_loss=0.498893
+Batch  800/1344 | batch_loss=0.356118 | running_mean_loss=0.500596
+Batch 1000/1344 | batch_loss=0.424289 | running_mean_loss=0.504851
+Batch 1200/1344 | batch_loss=0.678465 | running_mean_loss=0.502910
+Batch 1344/1344 | batch_loss=0.383803 | running_mean_loss=0.498314
+
+========== EPOCH 6/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.193509
+Val batch 200/336 | running_mean_loss=0.430676
+Val batch 336/336 | running_mean_loss=0.490147
+Epoch 6 complete | train_loss=0.498314 val_loss=0.490147 val_acc=0.804020 val_macro_f1=0.758072 pmo_f1=0.812719 new_best=True best_epoch=6 no_improve=0/5
+
+========== EPOCH 7/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.373670 | running_mean_loss=0.373670
+Batch  200/1344 | batch_loss=0.639238 | running_mean_loss=0.481916
+Batch  400/1344 | batch_loss=0.324703 | running_mean_loss=0.481920
+Batch  600/1344 | batch_loss=0.834240 | running_mean_loss=0.482781
+Batch  800/1344 | batch_loss=0.562311 | running_mean_loss=0.477805
+Batch 1000/1344 | batch_loss=0.745396 | running_mean_loss=0.479797
+Batch 1200/1344 | batch_loss=0.876113 | running_mean_loss=0.477522
+Batch 1344/1344 | batch_loss=0.476275 | running_mean_loss=0.475014
+
+========== EPOCH 7/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.490541
+Val batch 200/336 | running_mean_loss=0.417764
+Val batch 336/336 | running_mean_loss=0.475686
+Epoch 7 complete | train_loss=0.475014 val_loss=0.475686 val_acc=0.812768 val_macro_f1=0.779050 pmo_f1=0.813289 new_best=True best_epoch=7 no_improve=0/5
+
+========== EPOCH 8/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.391517 | running_mean_loss=0.391517
+Batch  200/1344 | batch_loss=0.502716 | running_mean_loss=0.473038
+Batch  400/1344 | batch_loss=0.368214 | running_mean_loss=0.464588
+Batch  600/1344 | batch_loss=0.292205 | running_mean_loss=0.462686
+Batch  800/1344 | batch_loss=0.193071 | running_mean_loss=0.463735
+Batch 1000/1344 | batch_loss=0.437380 | running_mean_loss=0.465158
+Batch 1200/1344 | batch_loss=0.392013 | running_mean_loss=0.463496
+Batch 1344/1344 | batch_loss=1.551841 | running_mean_loss=0.461596
+
+========== EPOCH 8/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.136828
+Val batch 200/336 | running_mean_loss=0.434449
+Val batch 336/336 | running_mean_loss=0.501947
+Epoch 8 complete | train_loss=0.461596 val_loss=0.501947 val_acc=0.804578 val_macro_f1=0.762222 pmo_f1=0.795498 new_best=False best_epoch=7 no_improve=1/5
+
+========== EPOCH 9/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.675065 | running_mean_loss=0.675065
+Batch  200/1344 | batch_loss=0.371846 | running_mean_loss=0.418699
+Batch  400/1344 | batch_loss=0.346754 | running_mean_loss=0.434446
+Batch  600/1344 | batch_loss=0.469441 | running_mean_loss=0.433165
+Batch  800/1344 | batch_loss=0.578351 | running_mean_loss=0.442429
+Batch 1000/1344 | batch_loss=0.455800 | running_mean_loss=0.440876
+Batch 1200/1344 | batch_loss=0.215395 | running_mean_loss=0.441590
+Batch 1344/1344 | batch_loss=1.589786 | running_mean_loss=0.443481
+
+========== EPOCH 9/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.364147
+Val batch 200/336 | running_mean_loss=0.416590
+Val batch 336/336 | running_mean_loss=0.443488
+Epoch 9 complete | train_loss=0.443481 val_loss=0.443488 val_acc=0.827285 val_macro_f1=0.786087 pmo_f1=0.832723 new_best=True best_epoch=9 no_improve=0/5
+
+========== EPOCH 10/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.332989 | running_mean_loss=0.332989
+Batch  200/1344 | batch_loss=0.274758 | running_mean_loss=0.431020
+Batch  400/1344 | batch_loss=0.438574 | running_mean_loss=0.418044
+Batch  600/1344 | batch_loss=0.408915 | running_mean_loss=0.423524
+Batch  800/1344 | batch_loss=0.713466 | running_mean_loss=0.429640
+Batch 1000/1344 | batch_loss=0.263281 | running_mean_loss=0.429565
+Batch 1200/1344 | batch_loss=0.215784 | running_mean_loss=0.428622
+Batch 1344/1344 | batch_loss=0.228802 | running_mean_loss=0.428593
+
+========== EPOCH 10/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.086820
+Val batch 200/336 | running_mean_loss=0.353991
+Val batch 336/336 | running_mean_loss=0.518679
+Epoch 10 complete | train_loss=0.428593 val_loss=0.518679 val_acc=0.797692 val_macro_f1=0.758382 pmo_f1=0.790454 new_best=False best_epoch=9 no_improve=1/5
+
+========== EPOCH 11/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.380554 | running_mean_loss=0.380554
+Batch  200/1344 | batch_loss=0.301084 | running_mean_loss=0.421316
+Batch  400/1344 | batch_loss=0.338568 | running_mean_loss=0.423506
+Batch  600/1344 | batch_loss=0.267264 | running_mean_loss=0.425079
+Batch  800/1344 | batch_loss=0.240590 | running_mean_loss=0.418939
+Batch 1000/1344 | batch_loss=0.683269 | running_mean_loss=0.413915
+Batch 1200/1344 | batch_loss=0.183162 | running_mean_loss=0.415630
+Batch 1344/1344 | batch_loss=1.593294 | running_mean_loss=0.415604
+
+========== EPOCH 11/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.080891
+Val batch 200/336 | running_mean_loss=0.370363
+Val batch 336/336 | running_mean_loss=0.477425
+Epoch 11 complete | train_loss=0.415604 val_loss=0.477425 val_acc=0.816304 val_macro_f1=0.782276 pmo_f1=0.800227 new_best=False best_epoch=9 no_improve=2/5
+
+========== EPOCH 12/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.211440 | running_mean_loss=0.211440
+Batch  200/1344 | batch_loss=0.350001 | running_mean_loss=0.393295
+Batch  400/1344 | batch_loss=0.180232 | running_mean_loss=0.397229
+Batch  600/1344 | batch_loss=0.201063 | running_mean_loss=0.394387
+Batch  800/1344 | batch_loss=0.356758 | running_mean_loss=0.401341
+Batch 1000/1344 | batch_loss=0.389719 | running_mean_loss=0.402256
+Batch 1200/1344 | batch_loss=0.195359 | running_mean_loss=0.399480
+Batch 1344/1344 | batch_loss=0.124413 | running_mean_loss=0.401330
+
+========== EPOCH 12/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.467735
+Val batch 200/336 | running_mean_loss=0.422524
+Val batch 336/336 | running_mean_loss=0.460228
+Epoch 12 complete | train_loss=0.401330 val_loss=0.460228 val_acc=0.822259 val_macro_f1=0.788332 pmo_f1=0.818748 new_best=True best_epoch=12 no_improve=0/5
+
+========== EPOCH 13/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.166370 | running_mean_loss=0.166370
+Batch  200/1344 | batch_loss=0.526096 | running_mean_loss=0.353478
+Batch  400/1344 | batch_loss=0.238909 | running_mean_loss=0.367661
+Batch  600/1344 | batch_loss=0.368484 | running_mean_loss=0.378646
+Batch  800/1344 | batch_loss=0.315169 | running_mean_loss=0.378322
+Batch 1000/1344 | batch_loss=0.207281 | running_mean_loss=0.379857
+Batch 1200/1344 | batch_loss=0.178280 | running_mean_loss=0.384007
+Batch 1344/1344 | batch_loss=0.501157 | running_mean_loss=0.388415
+
+========== EPOCH 13/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.223939
+Val batch 200/336 | running_mean_loss=0.409785
+Val batch 336/336 | running_mean_loss=0.439549
+Epoch 13 complete | train_loss=0.388415 val_loss=0.439549 val_acc=0.831751 val_macro_f1=0.798221 pmo_f1=0.829386 new_best=True best_epoch=13 no_improve=0/5
+
+========== EPOCH 14/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.471346 | running_mean_loss=0.471346
+Batch  200/1344 | batch_loss=0.359410 | running_mean_loss=0.358941
+Batch  400/1344 | batch_loss=0.369930 | running_mean_loss=0.359593
+Batch  600/1344 | batch_loss=0.397634 | running_mean_loss=0.363601
+Batch  800/1344 | batch_loss=0.274685 | running_mean_loss=0.367151
+Batch 1000/1344 | batch_loss=0.356111 | running_mean_loss=0.368063
+Batch 1200/1344 | batch_loss=0.338852 | running_mean_loss=0.369247
+Batch 1344/1344 | batch_loss=0.079256 | running_mean_loss=0.370656
+
+========== EPOCH 14/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.187138
+Val batch 200/336 | running_mean_loss=0.456961
+Val batch 336/336 | running_mean_loss=0.432944
+Epoch 14 complete | train_loss=0.370656 val_loss=0.432944 val_acc=0.834915 val_macro_f1=0.796252 pmo_f1=0.838210 new_best=False best_epoch=13 no_improve=1/5
+
+========== EPOCH 15/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.285684 | running_mean_loss=0.285684
+Batch  200/1344 | batch_loss=0.547771 | running_mean_loss=0.339954
+Batch  400/1344 | batch_loss=0.312367 | running_mean_loss=0.344126
+Batch  600/1344 | batch_loss=0.510041 | running_mean_loss=0.345904
+Batch  800/1344 | batch_loss=0.550846 | running_mean_loss=0.356705
+Batch 1000/1344 | batch_loss=0.767370 | running_mean_loss=0.355898
+Batch 1200/1344 | batch_loss=0.264884 | running_mean_loss=0.356839
+Batch 1344/1344 | batch_loss=0.373274 | running_mean_loss=0.358127
+
+========== EPOCH 15/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.291801
+Val batch 200/336 | running_mean_loss=0.418145
+Val batch 336/336 | running_mean_loss=0.481038
+Epoch 15 complete | train_loss=0.358127 val_loss=0.481038 val_acc=0.821701 val_macro_f1=0.787676 pmo_f1=0.812674 new_best=False best_epoch=13 no_improve=2/5
+
+========== EPOCH 16/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.509464 | running_mean_loss=0.509464
+Batch  200/1344 | batch_loss=0.494669 | running_mean_loss=0.335934
+Batch  400/1344 | batch_loss=0.134009 | running_mean_loss=0.354958
+Batch  600/1344 | batch_loss=0.312295 | running_mean_loss=0.349571
+Batch  800/1344 | batch_loss=0.219442 | running_mean_loss=0.351301
+Batch 1000/1344 | batch_loss=0.541973 | running_mean_loss=0.349376
+Batch 1200/1344 | batch_loss=0.138059 | running_mean_loss=0.347380
+Batch 1344/1344 | batch_loss=1.364688 | running_mean_loss=0.348213
+
+========== EPOCH 16/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.305234
+Val batch 200/336 | running_mean_loss=0.410099
+Val batch 336/336 | running_mean_loss=0.478632
+Epoch 16 complete | train_loss=0.348213 val_loss=0.478632 val_acc=0.820584 val_macro_f1=0.793100 pmo_f1=0.810006 new_best=False best_epoch=13 no_improve=3/5
+
+========== EPOCH 17/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.442474 | running_mean_loss=0.442474
+Batch  200/1344 | batch_loss=0.285565 | running_mean_loss=0.345183
+Batch  400/1344 | batch_loss=0.329109 | running_mean_loss=0.319901
+Batch  600/1344 | batch_loss=0.264511 | running_mean_loss=0.331021
+Batch  800/1344 | batch_loss=0.248092 | running_mean_loss=0.331346
+Batch 1000/1344 | batch_loss=0.673145 | running_mean_loss=0.334920
+Batch 1200/1344 | batch_loss=0.311688 | running_mean_loss=0.333704
+Batch 1344/1344 | batch_loss=0.037489 | running_mean_loss=0.335813
+
+========== EPOCH 17/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.155105
+Val batch 200/336 | running_mean_loss=0.437810
+Val batch 336/336 | running_mean_loss=0.440050
+Epoch 17 complete | train_loss=0.335813 val_loss=0.440050 val_acc=0.830262 val_macro_f1=0.795375 pmo_f1=0.821697 new_best=False best_epoch=13 no_improve=4/5
+
+========== EPOCH 18/30: TRAIN ==========
+Batch    1/1344 | batch_loss=0.503392 | running_mean_loss=0.503392
+Batch  200/1344 | batch_loss=0.317236 | running_mean_loss=0.301823
+Batch  400/1344 | batch_loss=0.445689 | running_mean_loss=0.314325
+Batch  600/1344 | batch_loss=0.171815 | running_mean_loss=0.305486
+Batch  800/1344 | batch_loss=0.161980 | running_mean_loss=0.312313
+Batch 1000/1344 | batch_loss=0.220988 | running_mean_loss=0.316703
+Batch 1200/1344 | batch_loss=0.131012 | running_mean_loss=0.320729
+Batch 1344/1344 | batch_loss=0.118236 | running_mean_loss=0.321280
+
+========== EPOCH 18/30: VALIDATE ==========
+Val batch   1/336 | running_mean_loss=0.092945
+Val batch 200/336 | running_mean_loss=0.460568
+Val batch 336/336 | running_mean_loss=0.462798
+Epoch 18 complete | train_loss=0.321280 val_loss=0.462798 val_acc=0.822073 val_macro_f1=0.787562 pmo_f1=0.824935 new_best=False best_epoch=13 no_improve=5/5
+Early stopping: no new best val Macro F1 for 5 consecutive epochs.
+
+========== FULL TRAINING SUMMARY ==========
+Completed epochs: 18
+Stop reason: early_stopping
+Best epoch: 13
+Best validation Macro F1: 0.798221
+Last global step: 24192
+Best checkpoint: outputs/runs/stage03_full_scratch_seed42/best.pt
+Last checkpoint: outputs/runs/stage03_full_scratch_seed42/last.pt
+JSONL: outputs/runs/stage03_full_scratch_seed42/history.jsonl (18 rows)
+Training/validation/checkpoint/log checks: PASS
+No TEST images were used. This Stage 03 run is not a formal E0/E1 comparison.
