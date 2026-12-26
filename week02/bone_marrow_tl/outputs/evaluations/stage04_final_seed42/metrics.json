@@ -1,0 +1,104 @@
+{
+  "description": "final independent image-level TEST comparison",
+  "selection_rule": "highest validation macro_f1 (fixed before TEST)",
+  "class_order": [
+    "BLA",
+    "PMO",
+    "MYB",
+    "MMZ"
+  ],
+  "test_samples": 6716,
+  "E0": {
+    "selected_epoch": 12,
+    "selected_val_macro_f1": 0.8003773856188986,
+    "test_samples": 6716,
+    "accuracy": 0.8385944014294223,
+    "macro_f1": 0.8052291320016187,
+    "balanced_accuracy": 0.7984484441764754,
+    "pmo_precision": 0.8344940598115527,
+    "pmo_recall": 0.8491037932471863,
+    "pmo_f1": 0.8417355371900826,
+    "pmo_ovr_auc": 0.9502037033228364,
+    "macro_ovr_auc": 0.9612363262817142,
+    "per_class": {
+      "BLA": {
+        "precision": 0.9276150627615063,
+        "recall": 0.925678496868476,
+        "f1": 0.9266457680250784,
+        "support": 2395
+      },
+      "PMO": {
+        "precision": 0.8344940598115527,
+        "recall": 0.8491037932471863,
+        "f1": 0.8417355371900826,
+        "support": 2399
+      },
+      "MYB": {
+        "precision": 0.7109955423476969,
+        "recall": 0.7299771167048055,
+        "f1": 0.7203613097478359,
+        "support": 1311
+      },
+      "MMZ": {
+        "precision": 0.7810760667903525,
+        "recall": 0.6890343698854338,
+        "f1": 0.7321739130434782,
+        "support": 611
+      }
+    }
+  },
+  "E1": {
+    "selected_epoch": 9,
+    "selected_val_macro_f1": 0.8285211455389607,
+    "test_samples": 6716,
+    "accuracy": 0.8615247170935081,
+    "macro_f1": 0.8343751256696054,
+    "balanced_accuracy": 0.8276835961893122,
+    "pmo_precision": 0.8606213266162889,
+    "pmo_recall": 0.854522717799083,
+    "pmo_f1": 0.8575611796695252,
+    "pmo_ovr_auc": 0.9607083311969903,
+    "macro_ovr_auc": 0.9694315864288188,
+    "per_class": {
+      "BLA": {
+        "precision": 0.9516949152542373,
+        "recall": 0.9377870563674322,
+        "f1": 0.9446898002103049,
+        "support": 2395
+      },
+      "PMO": {
+        "precision": 0.8606213266162889,
+        "recall": 0.854522717799083,
+        "f1": 0.8575611796695252,
+        "support": 2399
+      },
+      "MYB": {
+        "precision": 0.7232142857142857,
+        "recall": 0.8032036613272311,
+        "f1": 0.7611131189013371,
+        "support": 1311
+      },
+      "MMZ": {
+        "precision": 0.8436293436293436,
+        "recall": 0.7152209492635024,
+        "f1": 0.7741364038972542,
+        "support": 611
+      }
+    }
+  },
+  "delta_E1_minus_E0": {
+    "accuracy": 0.022930315664085765,
+    "macro_f1": 0.029145993667986647,
+    "balanced_accuracy": 0.029235152012836774,
+    "pmo_precision": 0.026127266804736204,
+    "pmo_recall": 0.005418924551896631,
+    "pmo_f1": 0.015825642479442514,
+    "pmo_ovr_auc": 0.010504627874153849,
+    "macro_ovr_auc": 0.008195260147104588
+  },
+  "limitations": [
+    "Single training seed 42; do not claim statistical significance.",
+    "Image-level split, not independently verified patient-level split.",
+    "PMO is a morphological cell class, not a diagnosis of APL."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "split_csv": "data/splits/focus4_split_seed42.csv",
+  "split_csv_sha256": "842e8fcc033131cb57f01db4e74a844dbc8dd7648cb6072671110197030ea97b",
+  "evaluation": "one final fixed evaluation of E0/E1 best checkpoints",
+  "test_set_used": true,
+  "E0_checkpoint": "outputs/runs/E0_Scratch_seed42/best.pt",
+  "E0_checkpoint_sha256": "44d2e9fd20db347b650db0cae67ecc3a0fed1c4d1894f798d7ea64de490f0861",
+  "E1_checkpoint": "outputs/runs/E1_ImageNet_seed42/best.pt",
+  "E1_checkpoint_sha256": "9e7891db429776a9e76b9e600f9a351c5135741e14eea0a322ca3299139f2c7c"
+}

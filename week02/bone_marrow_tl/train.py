@@ -1,10 +1,6 @@
-"""Stage 03-06: complete multi-epoch ResNet18 train/validation entry point.
-
+""" Formal paired E0 (scratch) / E1 (ImageNet) ResNet18 training.
 Run from the bone_marrow_tl project root:
-    python -u train.py --run-name stage03_full_scratch_seed42 --max-epochs 30 --patience 5
-
-Uses TRAIN and VAL only; never reads TEST. A fresh output directory is required
-for every run, so prior checkpoints and logs are never overwritten silently.
+    python -u train.py --run-name E0/E1_Training_Experiment --max-epochs 30 --patience 5
 """
 
 import argparse
@@ -45,7 +41,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Train a four-class ResNet18; select best epoch using validation Macro F1."
     )
-    parser.add_argument("--run-name", default="stage03_full_scratch_seed42")
+    parser.add_argument("--run-name", type = str, default="Untitled")
+    parser.add_argument("--experiment-id",
+                        choices=("E0","E1"),
+                        required= True,
+                        help= "E0 = scratch backbone; E1 = ImageNet-1K V1 backbone"
+                        )
     parser.add_argument("--max-epochs", type=int, default=30)
     parser.add_argument("--patience", type=int, default=5,
                         help="Stop after this many consecutive epochs without a new best val Macro F1.")
@@ -53,6 +54,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--weight-decay", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
+    # 添加参数“--head--seed”使四分类头具有相同初始参数
+    parser.add_argument("--head-seed", type=int, default=42,
+                        help="Initialize the new four-class FC head identically in E0/E1.")
     parser.add_argument("--log-interval", type=int, default=200)
     parser.add_argument("--pretrained", action="store_true",
                         help="Use ImageNet weights. Do not use for Stage 03 scratch run.")
@@ -131,15 +135,36 @@ def main() -> None:
 
     model = build_resnet18(
         pretrained=args.pretrained, num_classes=len(CLASS_NAMES)
-    ).to(device)
+    )
+    # ResNet18 construction consumes a different number of random draws for
+    # E0 and E1. Recreate the task-specific classifier using an isolated CPU
+    # RNG so E0/E1 start with EXACTLY the same FC weights and bias.
+    # Backbone weights are left untouched; all parameters remain trainable.
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(args.head_seed)
+        model.fc = nn.Linear(model.fc.in_features, len(CLASS_NAMES))
+    if not all(parameter.requires_grad for parameter in model.parameters()):
+        raise RuntimeError("The formal comparison requires full-network training.")
+    head_hash = hashlib.sha256()
+    for name, parameter in model.fc.named_parameters():
+        head_hash.update(name.encode("utf-8"))
+        head_hash.update(parameter.detach().cpu().contiguous().numpy().tobytes())
+    head_sha256 = head_hash.hexdigest()
+    model = model.to(device)
+
+    # Reset the ordinary RNG streams after constructing the two differently
+    # initialized backbones. DataLoader shuffling has its own generator above.
+    seed_everything(args.seed)
+
     loss_fn = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, weight_decay=args.weight_decay,
     )
 
     run_config = {
-        "purpose": "stage03_full_training_engineering_run",
+        "purpose" :"formal_initialization_comparison" ,
         "run_name": args.run_name,
+        "experiment_id": args.experiment_id,
         "model": "resnet18",
         "pretrained": args.pretrained,
         "pretrained_weights": "IMAGENET1K_V1" if args.pretrained else None,
@@ -171,6 +196,7 @@ def main() -> None:
         "torchvision_version": str(torchvision.__version__),
         "python_version": platform.python_version(),
         "started_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "classifier_head_init_sha256": head_sha256,
         "test_set_used": False,
     }
     # Reject reused names: protect earlier model files and metrics.
@@ -233,6 +259,7 @@ def main() -> None:
 
         epoch_seconds = time.perf_counter() - start_time
         row = {
+            "experiment_id":args.experiment_id,
             "event": "epoch_end",
             "epoch": epoch,
             "global_step": global_step,
@@ -313,7 +340,7 @@ def main() -> None:
     print(f"Last checkpoint: {last_path.relative_to(PROJECT_ROOT)}", flush=True)
     print(f"JSONL: {history_path.relative_to(PROJECT_ROOT)} ({len(history)} rows)", flush=True)
     print("Training/validation/checkpoint/log checks: PASS", flush=True)
-    print("No TEST images were used. This Stage 03 run is not a formal E0/E1 comparison.", flush=True)
+   
 
 
 if __name__ == "__main__":
