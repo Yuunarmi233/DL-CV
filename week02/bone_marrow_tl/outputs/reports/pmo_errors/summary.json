@@ -1,0 +1,41 @@
+{
+  "num_test_images": 6716,
+  "class_support": {
+    "BLA": 2395,
+    "PMO": 2399,
+    "MYB": 1311,
+    "MMZ": 611
+  },
+  "e0_correct": 5632,
+  "e1_correct": 5786,
+  "paired_all": {
+    "true_class": "ALL",
+    "support": 6716,
+    "both_correct": 5291,
+    "e1_corrected_e0_error": 495,
+    "e1_new_error": 341,
+    "both_wrong": 589,
+    "net_more_correct_e1": 154
+  },
+  "paired_true_pmo": {
+    "true_class": "PMO",
+    "support": 2399,
+    "both_correct": 1902,
+    "e1_corrected_e0_error": 148,
+    "e1_new_error": 135,
+    "both_wrong": 214,
+    "net_more_correct_e1": 13
+  },
+  "pmo_true_correct_e0": 2037,
+  "pmo_true_correct_e1": 2050,
+  "pmo_false_positives_e0": 404,
+  "pmo_false_positives_e1": 332,
+  "review_groups": {
+    "nonPMO_FP_removed": 196,
+    "nonPMO_new_FP": 124,
+    "PMO_new_FN": 135,
+    "PMO_wrong_type_changed": 26,
+    "PMO_FN_corrected": 148
+  },
+  "integrity": "PASS: each CSV agrees with sample-level predictions"
+}

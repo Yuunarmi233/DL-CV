@@ -1,0 +1,7 @@
+﻿direction,other_class,E0,E1,E1_minus_E0
+true_PMO_predicted_other,BLA,134,93,-41
+true_other_predicted_PMO,BLA,135,117,-18
+true_PMO_predicted_other,MYB,210,236,26
+true_other_predicted_PMO,MYB,234,188,-46
+true_PMO_predicted_other,MMZ,18,20,2
+true_other_predicted_PMO,MMZ,35,27,-8

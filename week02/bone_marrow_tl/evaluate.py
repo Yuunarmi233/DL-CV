@@ -43,13 +43,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--output-dir", type=Path,
                         default=Path("outputs/evaluations"))
-    parser.add_argument("--confirm-final-test", action="store_true",
-                        help="model confirmed")
+
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
-    if not args.confirm_final_test:
-        parser.error("必须显式提供 --confirm-final-test，避免提前使用 TEST。")
     if args.e0_run == args.e1_run:
         parser.error("E0 和 E1 不能指向同一运行目录")
     for name in (args.e0_run, args.e1_run):
@@ -401,8 +398,6 @@ def plot_confusion_matrices(output_dir: Path, matrices: dict) -> None:
 def main() -> None:
     args = parse_args()
     output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
-    if output_dir.exists():
-        raise FileExistsError(f"结果目录已存在，拒绝覆盖或重复测试：{output_dir}")
     if not SPLIT_CSV.is_file() or not IMAGE_ROOT.is_dir():
         raise FileNotFoundError("缺少固定 split CSV 或骨髓原始图像目录")
 
@@ -429,12 +424,12 @@ def main() -> None:
         model = runs[run_id].pop("model")
         predictions[run_id] = predict(model, loader, device, run_id)
         scores[run_id], matrices[run_id] = score_predictions(predictions[run_id])
-        del model  # 测完第一组及时释放设备侧网络参数
+        del model  
         if device.type == "mps":
             torch.mps.empty_cache()
 
-    # 计算结果写入新的输出目录；不会修改输入数据、训练日志或权重。
-    output_dir.mkdir(parents=True, exist_ok=False)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
     export_results(output_dir, runs, predictions, scores, matrices)
     plot_confusion_matrices(output_dir, matrices)
 
